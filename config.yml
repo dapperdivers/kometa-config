@@ -214,39 +214,33 @@ libraries: # This is called out once within the config.yml file
           configured: false # not in this config
           managed: false # no Kometa label
           less: all # any size, without fetching item counts (v2.5.4+)
-      - &id002
-        schedule: monthly(1)
-        mass_user_rating_update: mdb_tomatoes
-      - &id003
-        schedule: monthly(8)
-        mass_critic_rating_update: imdb
-      - &id004
-        schedule: monthly(15)
-        mass_audience_rating_update: tmdb
-      - &id005
-        schedule: yearly(01/01)
-        mass_genre_update:
-          - tmdb # Update all genres from tmdb
-          - imdb # Update all genres from imdb if not from tmdb
-          - tvdb # Update all genres from tvdb if not from imdb
-      - &id006
-        schedule: monthly(22)
-        mass_content_rating_update:
-          - plex_csm # Common Sense age rating from Plex's own cache — no API key
-          - mdb_commonsense # fallback via MDbList if Plex hasn't cached it
-          - omdb # final fallback if not found on plex_csm/mdb_commonsense
-      - &id007
-        schedule: yearly(01/01)
-        mass_studio_update:
-          - tmdb
-          - tvdb
-          - omdb # Update all studios from tmdb
-      - &id008
-        schedule: yearly(04/01)
-        mass_originally_available_update:
-          - tmdb # Update all original available date from tmdb
-          - tvdb # Update all original available date from tvdb if not from tmdb
-          - omdb # Update all original available date from omdb(imdb) if not from tvdb
+      - &mass_metadata # one block for both libraries; each sub-operation keeps its own day (#6)
+        mass_metadata_update:
+          ratings: # feed the Posterizarr rating pill
+            user:
+              schedule: monthly(1)
+              source: mdb_tomatoes
+            critic:
+              schedule: monthly(8)
+              source: imdb
+            audience:
+              schedule: monthly(15)
+              source: tmdb
+          genre:
+            schedule: yearly(01/01)
+            source: [tmdb, imdb, tvdb] # first source with a value wins
+          content_rating:
+            schedule: monthly(22)
+            source:
+              - plex_csm # Common Sense age rating from Plex's own cache, no API key
+              - mdb_commonsense # via MDBList if Plex hasn't cached it
+              - omdb
+          studio:
+            schedule: yearly(01/01)
+            source: [tmdb, tvdb, omdb]
+          originally_available:
+            schedule: yearly(04/01)
+            source: [tmdb, tvdb, omdb]
     radarr:
       url: <<RADARR_HOST>>
       token: <<RADARR_API_KEY>>
@@ -349,13 +343,7 @@ libraries: # This is called out once within the config.yml file
     # here squashed all eight into one mapping, and only one `schedule:` survived.)
     operations:
       - *id001
-      - *id002
-      - *id003
-      - *id004
-      - *id005
-      - *id006
-      - *id007
-      - *id008
+      - *mass_metadata
     sonarr:
       url: <<SONARR_HOST>>
       token: <<SONARR_API_KEY>>
