@@ -208,10 +208,12 @@ libraries: # This is called out once within the config.yml file
       - &id001
         split_duplicates: false # Splits all duplicate movies/shows found in this library
         assets_for_all: false # Disabled - was causing daily database load
+        # On purpose: Kometa is the only collection manager, so any collection made by hand
+        # in Plex (unconfigured and without the Kometa label) is deleted on each run. (#9)
         delete_collections:
-          configured: false # False - Collection must be an Unconfigured Collection to be deleted (collection is not in the config file of the specific Kometa run).
-          managed: false # False - Collection must be an Unmanaged Collection to be deleted (the collection does not have the Kometa label)
-          less: 99999 # Effectively all collections regardless of the number of items in the collection
+          configured: false # not in this config
+          managed: false # no Kometa label
+          less: all # any size, without fetching item counts (v2.5.4+)
       - &id002
         schedule: monthly(1)
         mass_user_rating_update: mdb_tomatoes
