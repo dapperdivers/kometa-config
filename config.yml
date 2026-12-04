@@ -93,6 +93,13 @@ libraries: # This is called out once within the config.yml file
           use_pirated: true
           visible_home_pirated: true
           visible_shared_pirated: true
+          # Send this week's chart titles that aren't in Plex to the STANDARD Radarr (library radarr: block).
+          # add_missing sends bare TMDb IDs, so the startswith root-folder bug (add/monitor_existing) can't apply;
+          # titles already in Plex (incl. 4K-only) are never "missing", so nothing crosses instances.
+          radarr_add_missing_pirated: true
+          radarr_folder_pirated: /media/movies # pinned explicitly; never movies-4k
+          radarr_search_pirated: true
+          radarr_tag_pirated: kometa-pirated # find or prune these in Radarr later
       - default: tautulli # Tautulli Charts (Popular, Trending, etc.)
         schedule: weekly(monday|tuesday|wednesday|thursday|friday)
         template_variables: *daily_visibility
