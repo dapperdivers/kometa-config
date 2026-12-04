@@ -411,7 +411,7 @@ libraries: # This is called out once within the config.yml file
       add_existing: false # true leaked 4K-library items into the std instance at tv-4k paths
       root_folder_path: <<SONARR_ROOT_FOLDER_PATH>>
       monitor: all
-      quality_profile: WEB-1080p
+      quality_profile: HD Bluray + WEB
       language_profile: English
       series_type: standard
       season_folder: true
