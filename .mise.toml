@@ -12,9 +12,9 @@ postinstall = "lefthook install"
 description = "Run the Kometa CLI (Docker) against this config — pass flags after --"
 dir = "{{config_root}}"
 # Repo is mounted at /config; for --validate-file pass /config-prefixed paths.
-run = "docker run --rm -v {{config_root}}:/config kometateam/kometa:nightly {{arg(name='args', var=true, default='')}}"
+run = "docker run --rm --pull always --user $(id -u):$(id -g) -v {{config_root}}:/config kometateam/kometa:nightly {{arg(name='args', var=true, default='')}}"
 
 [tasks.validate]
 description = "Validate config.yml + all linked YAML offline (no Plex/API connection)"
 dir = "{{config_root}}"
-run = "docker run --rm -v {{config_root}}:/config kometateam/kometa:nightly --validate --validate-level structure"
+run = "docker run --rm --pull always --user $(id -u):$(id -g) -v {{config_root}}:/config kometateam/kometa:nightly --validate --validate-level structure"
