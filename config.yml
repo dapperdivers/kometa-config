@@ -161,6 +161,11 @@ libraries: # This is called out once within the config.yml file
         schedule: weekly(friday)
         template_variables:
           collection_section: "035" # Set to "035" to be right before universe. Should be the same here and above
+          exclude: # TMDb collection IDs that no longer exist on TMDb (Kometa errors on them every run)
+            - 1136366
+            - 1211888
+            - 1677089
+            - 1698578
       - default: seasonal # Christmas, Halloween, etc.
         template_variables:
           schedule_years: daily # Keep as daily unless specific year-end/new-year range is desired
@@ -257,7 +262,11 @@ libraries: # This is called out once within the config.yml file
       add_existing: false # true leaked 4K-library items into the std instance at movies-4k paths
       root_folder_path: <<RADARR_ROOT_FOLDER_PATH>>
       monitor: true
-      monitor_existing: true
+      # Must stay false: Kometa runs its add-to-Radarr routine when add_, upgrade_ OR
+      # monitor_existing is on, and its root-folder guard is a bare startswith(), so
+      # /media/movies-4k/... passes for /media/movies and 4K-only movies land in the
+      # standard instance at 4K paths (modules/builder.py + modules/radarr.py add_tmdb).
+      monitor_existing: false
       ignore_cache: false
       availability: announced
       quality_profile: HD Bluray + WEB
@@ -402,8 +411,17 @@ libraries: # This is called out once within the config.yml file
           back_width: 140
           back_color: "#00000000"
       - remove_overlays: false
+    # A list of the same blocks as Movies, so each keeps its own schedule. (A `<<:` merge
+    # here squashed all eight into one mapping, and only one `schedule:` survived.)
     operations:
-      <<: [*id001, *id002, *id003, *id004, *id005, *id006, *id007, *id008]
+      - *id001
+      - *id002
+      - *id003
+      - *id004
+      - *id005
+      - *id006
+      - *id007
+      - *id008
     sonarr:
       url: <<SONARR_HOST>>
       token: <<SONARR_API_KEY>>
@@ -437,7 +455,6 @@ settings:
   delete_not_scheduled: false
   run_again_delay: 10
   missing_only_released: false
-  missing_path: /config/missing
   show_unmanaged: true
   show_filtered: false
   show_options: false
@@ -460,10 +477,8 @@ settings:
   overlay_artwork_filetype: jpg
   playlist_report: false
   verify_ssl: true
-  check_nightly: false
   show_unconfigured: true
   show_unfiltered: false
-  ignore_empty_smart_collections: true
   custom_repo:
 plex:
   url: <<PLEX_HOST>>
@@ -498,5 +513,5 @@ webhooks:
   run_end: ntfy # daily run finished (includes added/removed summary)
   # changes: ntfy  # intentionally OFF — fires per metadata change, far too noisy
   # NOTE: a hung run never reaches run_end/error; the cluster KubeJobFailed -> ntfy alert covers that gap.
-playlist_files:
-#  - file: path/to/playlist.yml
+# playlist_files:
+#   - file: path/to/playlist.yml
