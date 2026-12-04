@@ -1,5 +1,10 @@
 # Kometa
 
+> **Not used by Kometa any more (2026-12).** Item overlays moved to Posterizarr's Dynamic Overlays, which renders
+> them from clean artwork in minutes instead of Kometa's weekly multi-hour pass. Posterizarr keeps its own adapted
+> copies of these files on its volume (`/config/Overlayfiles/dynamic_overlays/`), so edits here no longer reach Plex.
+> The originals stay here as the design reference. See dapperdivers/dapper-cluster#5919.
+
 Collection of my custom overlay builders for Kometa
 
 ## audience_rating.yml
@@ -22,7 +27,7 @@ Below is an example of what this builder will create.
 ## Currently supported overlay images in all combinations
 
 | Resolutions | Editions            | Video Formats         | Audio Formats      |
-| -           | -                   | -                     | -                  |
+| ----------- | ------------------- | --------------------- | ------------------ |
 | 2160p (4K)  | Anniversary Edition | HDR                   | Dolby Digital Plus |
 | 1080p (HD)  | Collector's Edition | HDR10+                | DTS-HD MA          |
 |             | Director's Cut      | Dolby Vision          | DTS-X              |
@@ -41,7 +46,7 @@ Below is an example of what this builder will create.
 
 ### Available template variables
 
-----------
+---
 
 #### Exclusive use
 

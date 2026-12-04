@@ -1,6 +1,5 @@
 libraries: # This is called out once within the config.yml file
   Movies:
-    schedule_overlays: weekly(sunday) # run the overlay pass weekly; existing overlays stay put on other days
     settings: &kometa_settings
       asset_directory: /assets/Movies
       prioritize_assets: true
@@ -198,29 +197,6 @@ libraries: # This is called out once within the config.yml file
         schedule: weekly(saturday)
       - default: universe # Marvel Cinematic Universe, Wizarding World, etc.
         schedule: weekly(saturday)
-    overlay_files:
-      - file: /config/overlays/media_info.yml
-        template_variables:
-          use_edition: false
-          use_gradient_top: true
-          use_gradient_bottom: false
-      - file: /config/overlays/audience_rating.yml
-      - default: mediastinger
-        template_variables:
-          horizontal_align: left
-          horizontal_offset: 50
-          vertical_offset: 190
-      - default: runtimes
-        template_variables:
-          horizontal_offset: 70
-          text: ""
-          vertical_offset: 100
-          vertical_align: top
-          horizontal_align: left
-          back_align: center
-          back_width: 140
-          back_color: "#00000000"
-      - remove_overlays: false
     operations:
       - &id001
         split_duplicates: false # Splits all duplicate movies/shows found in this library
@@ -278,7 +254,6 @@ libraries: # This is called out once within the config.yml file
       availability: announced
       quality_profile: HD Bluray + WEB
   TV Shows:
-    schedule_overlays: weekly(sunday) # episode overlay pass is expensive (~5h); run 1x/week to stay well under the job deadline, overlays persist otherwise
     settings:
       <<: *kometa_settings
       asset_directory: /assets/TV Shows
@@ -361,63 +336,6 @@ libraries: # This is called out once within the config.yml file
         schedule: weekly(saturday)
       - default: universe # Marvel Cinematic Universe, Wizarding World, etc.
         schedule: weekly(saturday)
-    overlay_files:
-      - file: /config/overlays/media_info.yml
-        template_variables:
-          use_combined: false
-          use_audio: false
-          use_gradient_top: false
-          use_gradient_bottom: false
-      - file: /config/overlays/audience_rating.yml
-      - default: status
-        template_variables:
-          horizontal_align: center
-          vertical_align: bottom
-          vertical_offset: 23
-          horizontal_offset: 0
-          back_height: 149
-          back_width: 965
-          font: /config/overlays/fonts/Colus-Regular.ttf
-          font_size: 80
-          font_color_airing: "#27C24C"
-          font_color_returning: "#FFA500"
-          font_color_canceled: "#ED1F1F"
-          font_color_ended: "#FF0000"
-          back_color: "#00000000"
-      # Season Overlay
-      - file: /config/overlays/media_info.yml
-        template_variables:
-          builder_level: season
-          use_combined: false
-          use_video: false
-          use_audio: false
-          use_gradient_top: false
-          use_gradient_bottom: false
-      - file: /config/overlays/audience_rating.yml
-        template_variables:
-          builder_level: season
-      # Episode Overlay
-      - file: /config/overlays/media_info.yml
-        template_variables:
-          builder_level: episode
-          use_edition: false
-          use_gradient_top: true
-          use_gradient_bottom: true
-      - file: /config/overlays/audience_rating.yml
-        template_variables:
-          builder_level: episode
-      - default: runtimes
-        template_variables:
-          builder_level: episode
-          horizontal_offset: 225
-          text: ""
-          vertical_offset: 40
-          vertical_align: top
-          horizontal_align: left
-          back_align: center
-          back_width: 140
-          back_color: "#00000000"
-      - remove_overlays: false
     # A list of the same blocks as Movies, so each keeps its own schedule. (A `<<:` merge
     # here squashed all eight into one mapping, and only one `schedule:` survived.)
     operations:
@@ -478,9 +396,6 @@ settings:
     - operations
     - metadata
     - collections
-    - overlays
-  overlay_artwork_quality: 85
-  overlay_artwork_filetype: jpg
   playlist_report: false
   verify_ssl: true
   show_unconfigured: true
