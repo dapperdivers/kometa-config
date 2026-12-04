@@ -44,6 +44,7 @@ templates:
       - url: <<letterboxd_list_details_url_5>>
         limit: <<letterboxd_list_details_limit_5>>
     optional:
+      - letterboxd_list # optional so a collection can run on the IMDb search alone (e.g. Dinosaurs)
       - genre
       - genre.any
       - imdb_extra_1

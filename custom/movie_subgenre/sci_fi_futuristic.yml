@@ -49,8 +49,7 @@ collections:
     schedule: *sched
     template:
       <<: *tmpl
-      keyword: "dinosaur"
-      letterboxd_list: "theme-dinosaurs"
+      keyword: "dinosaur" # theme-dinosaurs list was deleted (404); IMDb keyword search only
 
   Dystopian:
     schedule: *sched
