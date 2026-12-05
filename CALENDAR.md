@@ -45,18 +45,33 @@ The slots change on different days, so one or two rows swap per day. `tools/home
 
 ### Awards seasons
 
-| Window        | Rows                          | Library   |
-| ------------- | ----------------------------- | --------- |
-| 11/01 – 12/31 | People's Choice               | Movies/TV |
-| 12/01 – 01/31 | Golden Globes                 | Movies/TV |
-| 01/01 – 02/15 | Critics Choice                | Movies/TV |
-| 01/01 – 02/28 | BAFTA                         | Movies    |
-| 01/15 – 02/15 | SAG, Sundance                 | Movies    |
-| 02/01 – 04/15 | Oscars (highest priority row) | Movies    |
-| 02/15 – 03/31 | Independent Spirit            | Movies    |
-| 05/01 – 06/15 | Cannes                        | Movies    |
-| 08/01 – 10/15 | Emmys                         | TV        |
-| 09/01 – 10/15 | Toronto (TIFF)                | Movies    |
+The ceremonies in season sit together under the fixed top rows and the holiday of the moment, in this order: nominees rows, Oscars and Emmys, Golden Globes, BAFTA / SAG / Cannes, Critics Choice / Toronto, Spirit / Sundance, People's Choice.
+
+Winners rows (Best Picture, Best Director and the last five years), from Kometa's award defaults:
+
+| Window        | Rows               | Library   |
+| ------------- | ------------------ | --------- |
+| 11/01 – 12/31 | People's Choice    | Movies/TV |
+| 12/01 – 01/31 | Golden Globes      | Movies/TV |
+| 01/01 – 02/15 | Critics Choice     | Movies/TV |
+| 01/01 – 02/28 | BAFTA              | Movies    |
+| 01/15 – 02/15 | SAG, Sundance      | Movies    |
+| 02/01 – 04/15 | Oscars             | Movies    |
+| 02/15 – 03/31 | Independent Spirit | Movies    |
+| 05/01 – 06/15 | Cannes             | Movies    |
+| 08/01 – 10/15 | Emmys              | TV        |
+| 09/01 – 10/15 | Toronto (TIFF)     | Movies    |
+
+"This Year's Nominees" rows, from `custom/awards.yml`. Each shows the nominated titles that are in the library and exists only during its window. Until a ceremony's new nominations are published, its row shows the previous year's field.
+
+| Window        | Row                                  | Library   |
+| ------------- | ------------------------------------ | --------- |
+| 12/05 – 01/31 | Golden Globes: This Year's Nominees  | Movies/TV |
+| 12/10 – 02/15 | Critics Choice: This Year's Nominees | Movies/TV |
+| 01/08 – 03/05 | SAG Awards: This Year's Nominees     | Movies/TV |
+| 01/15 – 02/28 | BAFTA: This Year's Nominees          | Movies    |
+| 01/20 – 04/15 | Oscars: This Year's Nominees         | Movies    |
+| 07/15 – 10/15 | Emmys: This Year's Nominees          | TV        |
 
 ### Holidays and heritage months (Kometa `seasonal` default, Movies)
 
