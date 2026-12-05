@@ -457,10 +457,12 @@ libraries: # This is called out once within the config.yml file
             - 1211888
             - 1677089
             - 1698578
+      - file: /config/custom/events.yml # event rows by date (CALENDAR.md)
+        schedule: daily
       - default: seasonal # Christmas, Halloween, etc.
         template_variables:
           hub_priority: 10 # the holiday of the moment sits right under the fixed top rows
-          schedule_years: daily # Keep as daily unless specific year-end/new-year range is desired
+          schedule_years: range(12/26-01/04) # New Year's Day row only around New Year (was pinned all year)
           schedule_valentine: range(02/01-02/14) # First half of February
           schedule_patrick: range(03/01-03/17) # First half of March up to St. Patrick's Day
           schedule_easter: range(03/15-04/15) # Covers typical Easter timeframe (late March - mid April)
