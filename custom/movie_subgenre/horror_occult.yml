@@ -12,8 +12,6 @@ collections:
         name: sub_genre
         rating.gte: 5
         votes.gte: 1000
-        visible_home: weekly(wednesday)
-        visible_shared: weekly(wednesday)
       keyword: "giant-insect"
       letterboxd_list: "theme-bugs"
       rating.gte: 2

@@ -12,8 +12,6 @@ collections:
         name: sub_genre
         rating.gte: 5
         votes.gte: 1000
-        visible_home: weekly(friday)
-        visible_shared: weekly(friday)
       keyword: "coming-of-age,friendship,teenage-boy,teenage-girl"
       letterboxd_list: "theme-coming-of-age"
 
