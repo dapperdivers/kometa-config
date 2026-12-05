@@ -73,7 +73,7 @@ libraries: # This is called out once within the config.yml file
         template_variables:
           visible_home: &win_oscars range(02/01-04/15)
           visible_shared: *win_oscars
-          hub_priority: 3 # float Oscars near the top of the home row during its window (lower = higher)
+          hub_priority: 11 # first row after the fixed top rows during its window (lower = higher)
       - default: spirit # Independent Spirit Awards
         schedule: range(02/15-04/03) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
@@ -84,13 +84,15 @@ libraries: # This is called out once within the config.yml file
         template_variables:
           visible_home: &win_sundance range(01/15-02/15)
           visible_shared: *win_sundance
-          hub_priority: 5 # surface during Sundance season, just below Oscars
+          hub_priority: 12 # just below Oscars
       - default: separator_chart # An "index card"
       - default: imdb # IMDb Charts (Popular, Trending, etc.)
         schedule: daily # under 1 min per library (2026-12-04 timing run)
-        template_variables: &daily_visibility
-          visible_home: daily
-          visible_shared: daily
+        template_variables:
+          <<: &daily_visibility
+            visible_home: daily
+            visible_shared: daily
+          hub_priority_popular: 4
       - default: other_chart # Other Charts (Popular, Trending, etc.)
         schedule: daily # Pirated content updates daily
         template_variables:
@@ -98,6 +100,7 @@ libraries: # This is called out once within the config.yml file
           use_pirated: true
           visible_home_pirated: true
           visible_shared_pirated: true
+          hub_priority_pirated: 1 # always the first home row
           # Send this week's chart titles that aren't in Plex to the STANDARD Radarr (library radarr: block).
           # add_missing sends bare TMDb IDs, so the startswith root-folder bug (add/monitor_existing) can't apply;
           # titles already in Plex (incl. 4K-only) are never "missing", so nothing crosses instances.
@@ -110,9 +113,15 @@ libraries: # This is called out once within the config.yml file
         template_variables: *daily_visibility
       - default: tmdb # TMDb Charts (Popular, Trending, etc.)
         schedule: daily # under 1 min per library
-        template_variables: *daily_visibility
+        template_variables:
+          <<: *daily_visibility
+          hub_priority_trending: 3
+          hub_priority_popular: 5
       - default: basic # Some basic chart collections based on recently released media in your library
         schedule: daily # seconds; keeps "New Releases" current
+        template_variables:
+          <<: *daily_visibility
+          hub_priority_released: 2 # "Newly Released", right under the pirated chart
       - default: collectionless # Collectionless collection to help Show/Hide Movies/Shows properly in your library
         schedule: weekly(sunday)
       - default: actor
@@ -186,6 +195,7 @@ libraries: # This is called out once within the config.yml file
             - 1698578
       - default: seasonal # Christmas, Halloween, etc.
         template_variables:
+          hub_priority: 10 # the holiday of the moment sits right under the fixed top rows
           schedule_years: daily # Keep as daily unless specific year-end/new-year range is desired
           schedule_valentine: range(02/01-02/14) # First half of February
           schedule_patrick: range(03/01-03/17) # First half of March up to St. Patrick's Day
@@ -305,14 +315,16 @@ libraries: # This is called out once within the config.yml file
         template_variables:
           visible_home: *win_emmy
           visible_shared: *win_emmy
-          hub_priority: 3 # float Emmys to the top of the TV home row during Emmy season
+          hub_priority: 11 # first row after the fixed top rows during Emmy season
       - default: separator_chart # An "index card"
       - default: anilist # AniDB Charts (Popular, Trending, etc.)
         schedule: daily # under 1 min
         template_variables: *daily_visibility
       - default: imdb # IMDb Charts (Popular, Trending, etc.)
         schedule: daily # under 1 min per library (2026-12-04 timing run)
-        template_variables: *daily_visibility
+        template_variables:
+          <<: *daily_visibility
+          hub_priority_popular: 3
       - default: other_chart # Other Charts (Popular, Trending, etc.)
         schedule: daily
         template_variables: *daily_visibility
@@ -321,9 +333,15 @@ libraries: # This is called out once within the config.yml file
         template_variables: *daily_visibility
       - default: tmdb # TMDb Charts (Popular, Trending, etc.)
         schedule: daily # under 1 min per library
-        template_variables: *daily_visibility
+        template_variables:
+          <<: *daily_visibility
+          hub_priority_trending: 1 # TV has no pirated chart; trending leads
+          hub_priority_popular: 4
       - default: basic # Some basic chart collections based on recently released media in your library
         schedule: daily # seconds; keeps "New Releases" current
+        template_variables:
+          <<: *daily_visibility
+          hub_priority_episodes: 2 # "New Episodes"
       - default: collectionless # Collectionless collection to help Show/Hide Movies/Shows properly in your library
         schedule: weekly(sunday)
       - default: actor
@@ -383,7 +401,9 @@ settings:
   show_asset_not_needed: true
   sync_mode: append
   minimum_items: 5
-  auto_sort_hubs: configured # sort home-screen hub rows by config order; affects collections promoted via visible_home/_shared (Plex Pass)
+  # Home rows: collections with a hub_priority come first, lowest number first (1-5 fixed top rows,
+  # 10-12 the event of the moment). Every other pinned row is shuffled on each run. See CALENDAR.md.
+  auto_sort_hubs: random
   default_collection_order:
   delete_below_minimum: true
   delete_not_scheduled: false
