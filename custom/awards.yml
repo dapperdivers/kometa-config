@@ -8,6 +8,11 @@
 
 templates:
   nominees:
+    # `libraries` limits a row to one library type. Leave it off for a ceremony that
+    # covers both films and television: Kometa runs a definition only when every type
+    # listed in run_definition matches, so a [movie, show] list never runs anywhere.
+    optional:
+      - libraries
     schedule: range(<<window>>)
     delete_not_scheduled: true
     run_definition: <<libraries>>
@@ -25,24 +30,11 @@ templates:
 
 collections:
   "Golden Globes: This Year's Nominees":
-    template:
-      {
-        name: nominees,
-        ceremony: Golden Globes,
-        event_id: ev0000292,
-        window: 12/05-01/31,
-        libraries: [movie, show],
-      }
+    template: { name: nominees, ceremony: Golden Globes, event_id: ev0000292, window: 12/05-01/31 }
 
   "Critics Choice: This Year's Nominees":
     template:
-      {
-        name: nominees,
-        ceremony: Critics Choice Awards,
-        event_id: ev0000133,
-        window: 12/10-02/15,
-        libraries: [movie, show],
-      }
+      { name: nominees, ceremony: Critics Choice Awards, event_id: ev0000133, window: 12/10-02/15 }
 
   "SAG Awards: This Year's Nominees":
     template:
@@ -51,7 +43,6 @@ collections:
         ceremony: Screen Actors Guild Awards,
         event_id: ev0000598,
         window: 01/08-03/05,
-        libraries: [movie, show],
       }
 
   "BAFTA: This Year's Nominees":
@@ -61,7 +52,7 @@ collections:
         ceremony: BAFTA Film Awards,
         event_id: ev0000123,
         window: 01/15-02/28,
-        libraries: [movie],
+        libraries: movie,
       }
 
   "Oscars: This Year's Nominees":
@@ -71,7 +62,7 @@ collections:
         ceremony: Academy Awards,
         event_id: ev0000003,
         window: 01/20-04/15,
-        libraries: [movie],
+        libraries: movie,
       }
 
   "Emmys: This Year's Nominees":
@@ -81,5 +72,5 @@ collections:
         ceremony: Emmy Awards,
         event_id: ev0000223,
         window: 07/15-10/15,
-        libraries: [show],
+        libraries: show,
       }
