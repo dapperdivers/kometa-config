@@ -21,11 +21,18 @@ Tracking issue: #38.
 | TMDb Popular, TMDb Top Rated, TMDb Trending                                                        | Movies/TV | owner and shared |
 | Top 10 Pirated Movies of the Week, StevenLu's Popular, Common Sense Selection, Metacritic Must See | Movies/TV | owner and shared |
 
-### Sub-genres (not on the home screen today)
+### Theme rows (random rotation)
 
-The files in `custom/movie_subgenre/` do not build collections. They add a genre tag to each matching film (`item_genre`, `build_collection: false`), and the `genre` default then builds a collection per tag, named `<Sub-genre> Movies` (for example `Vampire Movies`, `Heist Movies`; 142 in all).
+The files in `custom/movie_subgenre/` do not build collections. They add a genre tag to each matching film, and the `genre` default builds a collection per genre, named `<Genre> Movies` or `<Genre> Shows` (for example `Vampire Movies`, `Heist Movies`).
 
-Each sub-genre file also sets `visible_home: weekly(<day>)`, which was meant to give every weekday a theme. It has no effect, because those files create no collection to pin. The `genre` default sets no visibility, so no sub-genre row has ever been pinned.
+Each of those rows is pinned for two-week runs at random points in the year:
+
+| Library  | Rows at a time | Pool | Runs per row a year |
+| -------- | -------------- | ---- | ------------------- |
+| Movies   | 20             | 125  | 3–5                 |
+| TV Shows | 5              | 18   | 7–8                 |
+
+The slots change on different days, so one or two rows swap per day. `tools/home_rotation.py` draws the dates and writes them into `config.yml`. For a new pattern, change `SEED` in the script and run it. To add or drop a row, edit the genre list in the script and run it.
 
 ### Monthly people rotation (Movies)
 
@@ -68,14 +75,9 @@ Each sub-genre file also sets `visible_home: weekly(<day>)`, which was meant to 
 
 ## Proposed (not in the config yet)
 
-### Stage 2: sub-genres as rows
+### Stage 2: event windows for theme rows
 
-Pin the `<Sub-genre> Movies` collections that the `genre` default already builds. The names below are the sub-genres; the row is `<name> Movies`. Two parts:
-
-- **Theme days:** make the weekday rotation real (Monday action, Tuesday comedy and crime, Wednesday fantasy and horror, Thursday history and sci-fi, Friday romance and exploitation, Saturday experimental), by moving the visibility from the sub-genre files to the `genre` default.
-- **Event windows:** the table below, on top of the theme days.
-
-To check first: how the `genre` default takes per-collection visibility (`visible_home_<key>` template variables).
+The random rotation above is live. Still proposed: date windows that pin a theme row for an event, on top of its random runs. The names below are the genres; the row is `<name> Movies`.
 
 | Window        | Event                          | Rows (existing sub-genre collections)       |
 | ------------- | ------------------------------ | ------------------------------------------- |
@@ -116,6 +118,6 @@ The goal is a Netflix-style scroll for people who don't know what to watch: the 
 
 - **Top rows, fixed:** Top 10 Pirated Movies of the Week first, then the trending and popular charts. Set with `hub_priority` (lower is higher). Today the order is the config order (`auto_sort_hubs: configured`), which puts award rows first and the pirated chart about 16th.
 - **The event of the moment** (Christmas, Halloween wave, Oscars) right after the top rows, also by `hub_priority`.
-- **Everything else shuffled:** `auto_sort_hubs: random` reorders the remaining rows on every run, so the scroll looks different each day.
+- **Everything else shuffled (live):** `auto_sort_hubs: random` reorders the remaining rows on every run, so the scroll looks different each day.
 - **Plex's own rows** (Recently Released, Recently Added) are placed in Plex under Manage Recommendations, not by Kometa. Check where they sit against the collection rows.
 - **Owner only:** candidates are IMDb Lowest Rated and the exploitation rows.
