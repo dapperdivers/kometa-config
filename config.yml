@@ -82,7 +82,7 @@ libraries: # This is called out once within the config.yml file
           hub_priority: 5 # surface during Sundance season, just below Oscars
       - default: separator_chart # An "index card"
       - default: imdb # IMDb Charts (Popular, Trending, etc.)
-        schedule: weekly(saturday|sunday|monday|tuesday|wednesday)
+        schedule: daily # under 1 min per library (2026-12-04 timing run)
         template_variables: &daily_visibility
           visible_home: daily
           visible_shared: daily
@@ -101,13 +101,13 @@ libraries: # This is called out once within the config.yml file
           radarr_search_pirated: true
           radarr_tag_pirated: kometa-pirated # find or prune these in Radarr later
       - default: tautulli # Tautulli Charts (Popular, Trending, etc.)
-        schedule: weekly(monday|tuesday|wednesday|thursday|friday)
+        schedule: daily # seconds per library
         template_variables: *daily_visibility
       - default: tmdb # TMDb Charts (Popular, Trending, etc.)
-        schedule: weekly(wednesday|thursday|friday|saturday|sunday)
+        schedule: daily # under 1 min per library
         template_variables: *daily_visibility
       - default: basic # Some basic chart collections based on recently released media in your library
-        schedule: weekly(sunday)
+        schedule: daily # seconds; keeps "New Releases" current
       - default: collectionless # Collectionless collection to help Show/Hide Movies/Shows properly in your library
         schedule: weekly(sunday)
       - default: actor
@@ -157,11 +157,11 @@ libraries: # This is called out once within the config.yml file
           visible_shared: *win_writer_rot
           data: *sig_data
       - default: genre # Action, Comedy, Drama, etc.
-        schedule: weekly(monday|tuesday|wednesday)
+        schedule: daily # about 1 min (Movies), seconds (TV)
       - default: studio # DreamWorks Studios, Lucasfilm Ltd, etc.
-        schedule: weekly(tuesday|wednesday|thursday)
+        schedule: daily # about 1 min (Movies), seconds (TV)
       - default: decade # Decade the media item was released
-        schedule: weekly(wednesday|thursday|friday)
+        schedule: daily # seconds
       - git: bullmoose20/separator_franchise # Separator for franchise
         template_variables:
           collection_section: "035" # Set to "035" to be right before universe. Should be the same here and below
@@ -223,8 +223,8 @@ libraries: # This is called out once within the config.yml file
             critic:
               schedule: monthly(8)
               source: imdb
-            audience:
-              schedule: monthly(15)
+            audience: # the poster badge reads this; weekly so new titles switch from Plex's RT score sooner
+              schedule: weekly(thursday)
               source: tmdb
           # No genre refresh: Plex's agent sets the base genres, and a refresh replaces them,
           # wiping the sub-genre tags custom/movie_subgenre adds with item_genre.
@@ -294,22 +294,22 @@ libraries: # This is called out once within the config.yml file
           hub_priority: 3 # float Emmys to the top of the TV home row during Emmy season
       - default: separator_chart # An "index card"
       - default: anilist # AniDB Charts (Popular, Trending, etc.)
-        schedule: weekly(saturday|sunday|monday|tuesday|wednesday)
+        schedule: daily # under 1 min
         template_variables: *daily_visibility
       - default: imdb # IMDb Charts (Popular, Trending, etc.)
-        schedule: weekly(saturday|sunday|monday|tuesday|wednesday)
+        schedule: daily # under 1 min per library (2026-12-04 timing run)
         template_variables: *daily_visibility
       - default: other_chart # Other Charts (Popular, Trending, etc.)
         schedule: daily
         template_variables: *daily_visibility
       - default: tautulli # Tautulli Charts (Popular, Trending, etc.)
-        schedule: weekly(monday|tuesday|wednesday|thursday|friday)
+        schedule: daily # seconds per library
         template_variables: *daily_visibility
       - default: tmdb # TMDb Charts (Popular, Trending, etc.)
-        schedule: weekly(wednesday|thursday|friday|saturday|sunday)
+        schedule: daily # under 1 min per library
         template_variables: *daily_visibility
       - default: basic # Some basic chart collections based on recently released media in your library
-        schedule: weekly(sunday)
+        schedule: daily # seconds; keeps "New Releases" current
       - default: collectionless # Collectionless collection to help Show/Hide Movies/Shows properly in your library
         schedule: weekly(sunday)
       - default: actor
@@ -320,11 +320,11 @@ libraries: # This is called out once within the config.yml file
           style: signature
           data: *sig_data
       - default: genre # Action, Comedy, Drama, etc.
-        schedule: weekly(monday|tuesday|wednesday)
+        schedule: daily # about 1 min (Movies), seconds (TV)
       - default: studio # DreamWorks Studios, Lucasfilm Ltd, etc.
-        schedule: weekly(tuesday|wednesday|thursday)
+        schedule: daily # about 1 min (Movies), seconds (TV)
       - default: decade # Decade the media item was released
-        schedule: weekly(wednesday|thursday|friday)
+        schedule: daily # seconds
       - git: bullmoose20/separator_franchise # Separator for franchise
         template_variables:
           collection_section: "035" # Set to "035" to be right before universe. Should be the same here and below
@@ -335,7 +335,7 @@ libraries: # This is called out once within the config.yml file
       - default: network # ABC, CBC, NBC, FOX, etc.
         schedule: weekly(friday)
       - default: streaming # Streaming on Disney+, Netflix, etc.
-        schedule: weekly(saturday)
+        schedule: weekly(sunday) # 42 min; Movies streaming (29 min) keeps Saturday
       - default: universe # Marvel Cinematic Universe, Wizarding World, etc.
         schedule: weekly(saturday)
     # A list of the same blocks as Movies, so each keeps its own schedule. (A `<<:` merge
