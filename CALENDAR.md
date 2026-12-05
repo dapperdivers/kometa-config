@@ -21,19 +21,11 @@ Tracking issue: #38.
 | TMDb Popular, TMDb Top Rated, TMDb Trending                                                        | Movies/TV | owner and shared |
 | Top 10 Pirated Movies of the Week, StevenLu's Popular, Common Sense Selection, Metacritic Must See | Movies/TV | owner and shared |
 
-### Weekly theme days (sub-genres, Movies)
+### Sub-genres (not on the home screen today)
 
-Each file in `custom/movie_subgenre/` pins all of its collections one day a week.
+The files in `custom/movie_subgenre/` do not build collections. They add a genre tag to each matching film (`item_genre`, `build_collection: false`), and the `genre` default then builds a collection per tag, named `<Sub-genre> Movies` (for example `Vampire Movies`, `Heist Movies`; 142 in all).
 
-| Day       | File(s)                              | Rows |
-| --------- | ------------------------------------ | ---- |
-| Monday    | action_adventure                     | 16   |
-| Tuesday   | comedy_satire, crime_thriller        | 23   |
-| Wednesday | fantasy_supernatural, horror_occult  | 20   |
-| Thursday  | historical_period, sci_fi_futuristic | 23   |
-| Friday    | exploitation_niche, romance_drama    | 10   |
-| Saturday  | experimental_artistic                | 17   |
-| Sunday    | none                                 | 0    |
+Each sub-genre file also sets `visible_home: weekly(<day>)`, which was meant to give every weekday a theme. It has no effect, because those files create no collection to pin. The `genre` default sets no visibility, so no sub-genre row has ever been pinned.
 
 ### Monthly people rotation (Movies)
 
@@ -76,9 +68,14 @@ Each file in `custom/movie_subgenre/` pins all of its collections one day a week
 
 ## Proposed (not in the config yet)
 
-### Stage 2: existing sub-genres as event rows
+### Stage 2: sub-genres as rows
 
-No new collections. Each listed collection gets a date window in addition to its weekly theme day, for example `visible_home: weekly(wednesday), range(10/01-10/10)`. A sub-genre file runs 3 days a week, so a row can stay up to 4 days past its window.
+Pin the `<Sub-genre> Movies` collections that the `genre` default already builds. The names below are the sub-genres; the row is `<name> Movies`. Two parts:
+
+- **Theme days:** make the weekday rotation real (Monday action, Tuesday comedy and crime, Wednesday fantasy and horror, Thursday history and sci-fi, Friday romance and exploitation, Saturday experimental), by moving the visibility from the sub-genre files to the `genre` default.
+- **Event windows:** the table below, on top of the theme days.
+
+To check first: how the `genre` default takes per-collection visibility (`visible_home_<key>` template variables).
 
 | Window        | Event                          | Rows (existing sub-genre collections)       |
 | ------------- | ------------------------------ | ------------------------------------------- |
@@ -113,8 +110,12 @@ No new collections. Each listed collection gets a date window in addition to its
 | Friday the 13th                    | Friday the 13th           | Slasher; 2027: 08/13, 2028: 10/13                               | update the dates yearly                   |
 | the 1st of each month              | Anniversaries             | "Released 25 years ago this month"                              | a new collection built from release dates |
 
-### Stage 4: audience and a row budget
+### Stage 4: order and feel
 
-- **Owner only:** Top 10 Pirated Movies of the Week, IMDb Lowest Rated, the Exploitation/Grindhouse day.
-- **Shared only:** none yet. Candidate: Common Sense Selection.
-- **Budget:** today a normal day pins about 20 chart rows, a theme day's 10–23 rows, about 17 people rows and any award rows, so 50–80 rows. Proposed cap: 25–30. The simplest cuts are to pin 5 sub-genre rows per theme day and 6 people per month.
+The goal is a Netflix-style scroll for people who don't know what to watch: the favourites at the top, then plenty of rows to browse. Many rows are fine.
+
+- **Top rows, fixed:** Top 10 Pirated Movies of the Week first, then the trending and popular charts. Set with `hub_priority` (lower is higher). Today the order is the config order (`auto_sort_hubs: configured`), which puts award rows first and the pirated chart about 16th.
+- **The event of the moment** (Christmas, Halloween wave, Oscars) right after the top rows, also by `hub_priority`.
+- **Everything else shuffled:** `auto_sort_hubs: random` reorders the remaining rows on every run, so the scroll looks different each day.
+- **Plex's own rows** (Recently Released, Recently Added) are placed in Plex under Manage Recommendations, not by Kometa. Check where they sit against the collection rows.
+- **Owner only:** candidates are IMDb Lowest Rated and the exploitation rows.
