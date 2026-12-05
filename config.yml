@@ -28,63 +28,74 @@ libraries: # This is called out once within the config.yml file
       - default: based # collections based on a book, comic, story, video game
         schedule: weekly(monday)
       - default: separator_award # An "index card"
+      - file: /config/custom/awards.yml # this year's nominees per ceremony (CALENDAR.md)
+        schedule: daily
       - default: pca # People's Choice Awards
         schedule: range(11/01-01/03) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_pca range(11/01-12/31)
           visible_shared: *win_pca
+          hub_priority: 17 # awards block, lower is higher
       - default: sag # Screen Actors Guild Awards
         schedule: range(01/15-02/18) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_sag range(01/15-02/15)
           visible_shared: *win_sag
+          hub_priority: 14 # awards block, lower is higher
       - default: tiff # Toronto International Film Festival Awards
         schedule: range(09/01-10/18) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_tiff range(09/01-10/15)
           visible_shared: *win_tiff
+          hub_priority: 15 # awards block, lower is higher
       - default: bafta # BAFTA Awards
         schedule: range(01/01-03/03) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_bafta range(01/01-02/28)
           visible_shared: *win_bafta
+          hub_priority: 14 # awards block, lower is higher
       - default: cannes # Cannes Film Festival Awards
         schedule: range(05/01-06/18) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_cannes range(05/01-06/15)
           visible_shared: *win_cannes
+          hub_priority: 14 # awards block, lower is higher
       - default: choice # Critic's Choice Awards
         schedule: range(01/01-02/18) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_choice range(01/01-02/15)
           visible_shared: *win_choice
+          hub_priority: 15 # awards block, lower is higher
       - default: emmy # Emmy Awards
         schedule: range(08/01-10/18) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_emmy range(08/01-10/15)
           visible_shared: *win_emmy
+          hub_priority: 12 # awards block, lower is higher
       - default: golden # Golden Globes Awards
         schedule: range(12/01-02/03) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_golden range(12/01-01/31)
           visible_shared: *win_golden
+          hub_priority: 13 # awards block, lower is higher
       - default: oscars # The Oscars
         schedule: range(02/01-04/18) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_oscars range(02/01-04/15)
           visible_shared: *win_oscars
-          hub_priority: 11 # first row after the fixed top rows during its window (lower = higher)
+          hub_priority: 12 # awards block, lower is higher
       - default: spirit # Independent Spirit Awards
         schedule: range(02/15-04/03) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_spirit range(02/15-03/31)
           visible_shared: *win_spirit
+          hub_priority: 16 # awards block, lower is higher
       - default: sundance # Sundance Film Festival Awards
         schedule: range(01/15-02/18) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables:
           visible_home: &win_sundance range(01/15-02/15)
           visible_shared: *win_sundance
-          hub_priority: 12 # just below Oscars
+          hub_priority: 16 # awards block, lower is higher
       - default: separator_chart # An "index card"
       - default: imdb # IMDb Charts (Popular, Trending, etc.)
         schedule: daily # under 1 min per library (2026-12-04 timing run)
@@ -548,27 +559,32 @@ libraries: # This is called out once within the config.yml file
         schedule: weekly(tuesday)
       - git: bullmoose20/tv_refresh # Tells plex to refresh media items added within the last 7 days
       - default: separator_award # An "index card"
+      - file: /config/custom/awards.yml # this year's nominees per ceremony (CALENDAR.md)
+        schedule: daily
       - default: pca # People's Choice Awards
         schedule: range(11/01-01/03) # visibility window + 3 days
         template_variables:
           visible_home: *win_pca
           visible_shared: *win_pca
+          hub_priority: 17 # awards block, lower is higher
       - default: choice # Critic's Choice Awards
         schedule: range(01/01-02/18) # visibility window + 3 days
         template_variables:
           visible_home: *win_choice
           visible_shared: *win_choice
+          hub_priority: 15 # awards block, lower is higher
       - default: golden # Golden Globes Awards
         schedule: range(12/01-02/03) # visibility window + 3 days
         template_variables:
           visible_home: *win_golden
           visible_shared: *win_golden
+          hub_priority: 13 # awards block, lower is higher
       - default: emmy # Emmy Awards
         schedule: range(08/01-10/18) # visibility window + 3 days
         template_variables:
           visible_home: *win_emmy
           visible_shared: *win_emmy
-          hub_priority: 11 # first row after the fixed top rows during Emmy season
+          hub_priority: 12 # awards block, lower is higher
       - default: separator_chart # An "index card"
       - default: anilist # AniDB Charts (Popular, Trending, etc.)
         schedule: daily # under 1 min
@@ -693,8 +709,9 @@ settings:
   show_asset_not_needed: true
   sync_mode: append
   minimum_items: 5
-  # Home rows: collections with a hub_priority come first, lowest number first (1-5 fixed top rows,
-  # 10-12 the event of the moment). Every other pinned row is shuffled on each run. See CALENDAR.md.
+  # Home rows: collections with a hub_priority come first, lowest number first: 1-5 the fixed top
+  # rows, 10 holidays and events, 11-17 awards season (nominees, then each ceremony). Every other
+  # pinned row is shuffled on each run. See CALENDAR.md.
   auto_sort_hubs: random
   default_collection_order:
   delete_below_minimum: true
