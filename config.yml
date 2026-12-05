@@ -242,6 +242,12 @@ libraries: # This is called out once within the config.yml file
           studio:
             schedule: yearly(01/01)
             source: [tmdb, tvdb, omdb]
+          # Safety net if the Plex database is ever rebuilt: writes each library's locked metadata
+          # (titles, sort titles, labels, ratings, collections) to <library>_Metadata_Backup.yml on
+          # the Kometa volume (/config), which is not in git.
+          backup:
+            schedule: weekly(sunday)
+            add_blank_entries: false # only items that have edits
           originally_available:
             schedule: yearly(04/01)
             source: [tmdb, tvdb, omdb]
@@ -394,7 +400,7 @@ settings:
   ignore_ids:
   ignore_imdb_ids:
   item_refresh_delay: 0 # was 1: removed per-item sleep across thousands of items
-  playlist_sync_to_users: all
+  playlist_sync_to_users: # blank = the server owner only; set to `all` to give every user the playlists
   playlist_exclude_users:
   run_order:
     - operations
@@ -438,5 +444,8 @@ webhooks:
   run_end: ntfy # daily run finished (includes added/removed summary)
   # changes: ntfy  # intentionally OFF — fires per metadata change, far too noisy
   # NOTE: a hung run never reaches run_end/error; the cluster KubeJobFailed -> ntfy alert covers that gap.
-# playlist_files:
-#   - file: path/to/playlist.yml
+playlist_files:
+  - default: playlist # watch-order playlists: MCU, Star Wars, Star Trek, Middle-Earth, X-Men, ...
+    schedule: weekly(sunday)
+    template_variables:
+      libraries: Movies, TV Shows # never Demos
