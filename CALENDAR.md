@@ -36,12 +36,12 @@ The slots change on different days, so one or two rows swap per day. `tools/home
 
 ### Monthly people rotation (Movies)
 
-| Months              | Rows               |
-| ------------------- | ------------------ |
-| January, May, Sept  | Actors (about 17)  |
-| February, June, Oct | Directors (15)     |
-| March, July, Nov    | Producers (20)     |
-| April, August, Dec  | Writers (about 18) |
+| Months              | Rows          |
+| ------------------- | ------------- |
+| January, May, Sept  | Actors (8)    |
+| February, June, Oct | Directors (8) |
+| March, July, Nov    | Producers (8) |
+| April, August, Dec  | Writers (8)   |
 
 ### Awards seasons
 

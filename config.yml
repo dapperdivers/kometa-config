@@ -157,9 +157,9 @@ libraries: # This is called out once within the config.yml file
           style: signature
           visible_home: &win_actor_rot range(01/01-01/31),range(05/01-05/31),range(09/01-09/30)
           visible_shared: *win_actor_rot
-          data: &sig_data
+          data: &sig_data # 8 people per role: each one is a home row during its month
             depth: 1
-            limit: 15
+            limit: 8
       - default: director # Directors
         schedule: range(02/01-03/03),range(06/01-07/03),range(10/01-11/03) # visibility window + 3 days, so the run after it closes removes the pin
         template_variables: # bw, rainier, diiivoy, diiivoycolor, or orig style is used.
@@ -621,7 +621,9 @@ libraries: # This is called out once within the config.yml file
         schedule: weekly(monday)
         template_variables: # bw, rainier, diiivoy, diiivoycolor, or orig style is used.
           style: signature
-          data: *sig_data
+          data: # not on the home screen, so TV keeps the longer list
+            depth: 1
+            limit: 15
       - default: genre # Action, Comedy, Drama, etc.
         schedule: daily # about 1 min (Movies), seconds (TV)
         template_variables:
