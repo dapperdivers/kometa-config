@@ -9,9 +9,7 @@ templates:
     limit: 250
     #sort_title: "+130_<<collection_name>>"
     sync_mode: append # build_collection: false only supports append
-    visible_home: <<visible_home>>
     visible_library: false
-    visible_shared: <<visible_shared>>
     imdb_search:
       genre: <<genre>>
       genre.any: <<genre.any>>

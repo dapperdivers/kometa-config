@@ -12,8 +12,6 @@ collections:
         name: sub_genre
         rating.gte: 5
         votes.gte: 1000
-        visible_home: weekly(tuesday)
-        visible_shared: weekly(tuesday)
       keyword: "betrayal"
       letterboxd_list: "theme-betrayal"
 

@@ -12,8 +12,6 @@ collections:
         name: sub_genre
         rating.gte: 5
         votes.gte: 1000
-        visible_home: weekly(tuesday)
-        visible_shared: weekly(tuesday)
       keyword: "chick-flick"
       letterboxd_list_details_url_1: "https://letterboxd.com/marialuisacctc/list/women-have-superior-taste-that-is-why-these/by/rating/"
       letterboxd_list_details_limit_1: 250
