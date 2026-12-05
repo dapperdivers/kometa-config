@@ -75,42 +75,39 @@ The slots change on different days, so one or two rows swap per day. `tools/home
 
 ## Proposed (not in the config yet)
 
-### Stage 2: event windows for theme rows
+### Event rows (`custom/events.yml`, PR #42)
 
-The random rotation above is live. Still proposed: date windows that pin a theme row for an event, on top of its random runs. The names below are the genres; the row is `<name> Movies`.
+Each event is its own collection. It exists only during its window, sits right under the fixed top rows (the same slot as the holidays), and is deleted afterwards. Most are built from existing genre rows or collections, in a random order on every load. To add an event, copy a block in `custom/events.yml` and add a line here.
 
-| Window        | Event                          | Rows (existing sub-genre collections)       |
-| ------------- | ------------------------------ | ------------------------------------------- |
-| 02/01 – 02/14 | Valentine's Day                | Romantic Comedy, Romantic Drama, Heartbreak |
-| 03/28 – 04/02 | April Fools                    | Parody, Mockumentary, Satire                |
-| 04/24 – 04/27 | Alien Day (04/26)              | Alien                                       |
-| 05/20 – 05/31 | Memorial Day                   | Military, World War, Naval                  |
-| 06/01 – 06/30 | Pride Month                    | LGBTQ+                                      |
-| 06/08 – 06/15 | Jurassic June                  | Dinosaurs, Prehistoric                      |
-| 07/16 – 07/24 | Moon landing (07/20)           | Space, Space Opera                          |
-| 08/15 – 09/05 | Back to school                 | Coming of Age                               |
-| 09/15 – 09/21 | Talk Like a Pirate Day (09/19) | Swashbuckler, Treasure Hunt                 |
-| 10/01 – 10/10 | Halloween: classic monsters    | Monster, Vampire, Werewolf, Gothic          |
-| 10/11 – 10/20 | Halloween: hauntings           | Ghost, Paranormal, Found Footage            |
-| 10/21 – 10/26 | Halloween: the occult          | Demonic, Occult, Wizardry & Witchcraft      |
-| 10/27 – 10/31 | Halloween week                 | Slasher, Zombie, Splatter                   |
-| 11/05 – 11/11 | Veterans Day                   | Military, World War                         |
-| 11/12 – 11/30 | Noirvember                     | Detective, Whodunit, Gangster, Heist        |
-| 12/26 – 12/31 | New Year's Eve                 | Time Travel                                 |
+| Window        | Row                           | Built from                             |
+| ------------- | ----------------------------- | -------------------------------------- |
+| 03/23 – 03/27 | Tolkien Reading Day           | Middle Earth                           |
+| 03/28 – 04/02 | April Fools                   | Parody, Mockumentary, Satire           |
+| 04/24 – 04/27 | Alien Day                     | Alien                                  |
+| 05/01 – 05/06 | May the 4th Be With You       | Star Wars Universe                     |
+| 06/08 – 06/15 | Jurassic June                 | Dinosaurs, Prehistoric                 |
+| 07/16 – 07/24 | One Giant Leap                | Space, Space Opera                     |
+| 07/20 – 07/31 | Shark Week                    | IMDb keyword `shark`                   |
+| 07/28 – 08/02 | Harry Potter's Birthday       | Wizarding World                        |
+| 08/15 – 09/05 | Back to School                | Coming of Age                          |
+| 09/15 – 09/21 | Talk Like a Pirate Day        | Swashbuckler, Treasure Hunt            |
+| 10/01 – 10/07 | James Bond Day                | James Bond                             |
+| 10/01 – 10/10 | Halloween: Classic Monsters   | Monster, Vampire, Werewolf, Gothic     |
+| 10/11 – 10/20 | Halloween: Hauntings          | Ghost, Paranormal, Found Footage       |
+| 10/21 – 10/26 | Halloween: The Occult         | Demonic, Occult, Wizardry & Witchcraft |
+| 10/27 – 10/31 | Halloween: Slashers & Zombies | Slasher, Zombie, Splatter              |
+| 11/12 – 11/30 | Noirvember                    | Detective, Whodunit, Gangster, Heist   |
+| 12/15 – 12/26 | It IS a Christmas Movie       | 12 films by IMDb ID                    |
+| 12/26 – 12/31 | New Year's Eve Countdown      | Time Travel                            |
 
-### Stage 3: event rows that need a new window or a new collection
+### Still open
 
-| Window                             | Event                     | Row                                                             | Needs                                     |
-| ---------------------------------- | ------------------------- | --------------------------------------------------------------- | ----------------------------------------- |
-| 05/01 – 05/06                      | May the 4th               | Star Wars Universe (exists)                                     | a window on the `universe` default        |
-| 03/23 – 03/27                      | Tolkien Reading Day       | Middle Earth (exists)                                           | a window on the `universe` default        |
-| 07/28 – 08/02                      | Harry Potter's birthday   | Wizarding World (exists)                                        | a window on the `universe` default        |
-| 10/01 – 10/07                      | James Bond Day (10/05)    | James Bond (exists)                                             | a window on the `franchise` default       |
-| 12/15 – 12/26                      | "It IS a Christmas movie" | Die Hard (exists) and a new action-Christmas collection         | a new collection                          |
-| late July (dates change each year) | Shark Week                | new Shark collection (IMDb keyword `shark`)                     | a new collection; update the dates yearly |
-| the week of the Super Bowl         | Super Bowl                | new Sports collection; 2027: 02/08 – 02/14, 2028: 02/07 – 02/13 | a new collection; update the dates yearly |
-| Friday the 13th                    | Friday the 13th           | Slasher; 2027: 08/13, 2028: 10/13                               | update the dates yearly                   |
-| the 1st of each month              | Anniversaries             | "Released 25 years ago this month"                              | a new collection built from release dates |
+| Event                                      | Why it waits                                         |
+| ------------------------------------------ | ---------------------------------------------------- |
+| Friday the 13th (2027: 08/13, 2028: 10/13) | the date moves each year                             |
+| Super Bowl week (2027: 02/08 – 02/14)      | the date moves, and there is no sports genre row yet |
+| "Released 25 years ago this month"         | needs a collection built from release dates          |
+| TV event rows                              | none drafted yet                                     |
 
 ### Stage 4: order and feel
 
