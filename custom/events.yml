@@ -1,0 +1,170 @@
+# Event rows: a collection that exists only during its window, pinned right under
+# the fixed top rows of the home screen (hub_priority 10, like the seasonal holidays).
+# Outside its window the collection is deleted, so nothing stays pinned.
+# Holidays that Kometa's `seasonal` default already covers are not repeated here.
+# The plan and the full calendar are in CALENDAR.md.
+
+templates:
+  event:
+    schedule: range(<<window>>)
+    delete_not_scheduled: true
+    visible_library: false
+    visible_home: true
+    visible_shared: true
+    hub_priority: 10
+    collection_mode: hide
+    summary: <<summary>>
+
+  # Films from existing genre rows, in a new random order every time the row loads.
+  genres:
+    smart_filter:
+      any:
+        genre: <<genres>>
+      sort_by: random
+      limit: 100
+      validate: false # a genre with no films yet must not fail the row
+
+  # Films from existing collections.
+  from_collections:
+    smart_filter:
+      any:
+        collection: <<collections>>
+      sort_by: random
+      validate: false
+
+collections:
+  Tolkien Reading Day:
+    template:
+      - { name: event, window: 03/23-03/27, summary: "March 25: the day the Ring was destroyed." }
+      - { name: from_collections, collections: [Middle Earth] }
+
+  April Fools:
+    template:
+      - { name: event, window: 03/28-04/02, summary: "Parodies, mockumentaries and satire." }
+      - { name: genres, genres: [Parody, Mockumentary, Satire] }
+
+  Alien Day:
+    template:
+      - { name: event, window: 04/24-04/27, summary: "April 26, after the moon LV-426." }
+      - { name: genres, genres: [Alien] }
+
+  May the 4th Be With You:
+    template:
+      - { name: event, window: 05/01-05/06, summary: "Star Wars Day." }
+      - { name: from_collections, collections: [Star Wars Universe] }
+
+  Jurassic June:
+    template:
+      - { name: event, window: 06/08-06/15, summary: "Dinosaurs and other prehistoric creatures." }
+      - { name: genres, genres: [Dinosaurs, Prehistoric] }
+
+  One Giant Leap:
+    template:
+      - { name: event, window: 07/16-07/24, summary: "The Moon landing, July 20, 1969." }
+      - { name: genres, genres: [Space, Space Opera] }
+
+  Shark Week:
+    template:
+      - {
+          name: event,
+          window: 07/20-07/31,
+          summary: "Sharks. The TV week moves each year; adjust the window to match.",
+        }
+    imdb_search:
+      type: movie
+      keyword: shark
+      votes.gte: 5000
+      sort_by: popularity.asc
+      limit: 100
+    smart_label: random
+    sync_mode: sync
+
+  Harry Potter's Birthday:
+    template:
+      - { name: event, window: 07/28-08/02, summary: "July 31." }
+      - { name: from_collections, collections: [Wizarding World] }
+
+  Back to School:
+    template:
+      - { name: event, window: 08/15-09/05, summary: "Coming-of-age films." }
+      - { name: genres, genres: [Coming of Age] }
+
+  Talk Like a Pirate Day:
+    template:
+      - {
+          name: event,
+          window: 09/15-09/21,
+          summary: "September 19. Swashbucklers and treasure hunts.",
+        }
+      - { name: genres, genres: [Swashbuckler, Treasure Hunt] }
+
+  James Bond Day:
+    template:
+      - {
+          name: event,
+          window: 10/01-10/07,
+          summary: "October 5, the day Dr. No premiered in 1962.",
+        }
+      - { name: from_collections, collections: [James Bond] }
+
+  # October builds up to Halloween in four waves; Kometa's own Halloween row joins on 10/15.
+  "Halloween: Classic Monsters":
+    template:
+      - {
+          name: event,
+          window: 10/01-10/10,
+          summary: "Monsters, vampires, werewolves and gothic horror.",
+        }
+      - { name: genres, genres: [Monster, Vampire, Werewolf, Gothic] }
+
+  "Halloween: Hauntings":
+    template:
+      - { name: event, window: 10/11-10/20, summary: "Ghosts, the paranormal and found footage." }
+      - { name: genres, genres: [Ghost, Paranormal, Found Footage] }
+
+  "Halloween: The Occult":
+    template:
+      - { name: event, window: 10/21-10/26, summary: "Demons, the occult and witchcraft." }
+      - { name: genres, genres: [Demonic, Occult, Wizardry & Witchcraft] }
+
+  "Halloween: Slashers & Zombies":
+    template:
+      - { name: event, window: 10/27-10/31, summary: "Halloween week." }
+      - { name: genres, genres: [Slasher, Zombie, Splatter] }
+
+  Noirvember:
+    template:
+      - {
+          name: event,
+          window: 11/12-11/30,
+          summary: "Detectives, whodunits, gangsters and heists.",
+        }
+      - { name: genres, genres: [Detective, Whodunit, Gangster, Heist] }
+
+  It IS a Christmas Movie:
+    template:
+      - { name: event, window: 12/15-12/26, summary: "Set at Christmas. Argue about the rest." }
+    imdb_id:
+      - tt0095016 # Die Hard
+      - tt0099423 # Die Hard 2
+      - tt0093409 # Lethal Weapon
+      - tt0087363 # Gremlins
+      - tt0103776 # Batman Returns
+      - tt0373469 # Kiss Kiss Bang Bang
+      - tt0116908 # The Long Kiss Goodnight
+      - tt1300854 # Iron Man 3
+      - tt0086465 # Trading Places
+      - tt0120663 # Eyes Wide Shut
+      - tt0099487 # Edward Scissorhands
+      - tt12003946 # Violent Night
+    smart_label: random
+    sync_mode: sync
+
+  New Year's Eve Countdown:
+    template:
+      - {
+          name: event,
+          window: 12/26-12/31,
+          summary: "Time travel, for the night the clock matters most.",
+        }
+      - { name: genres, genres: [Time Travel] }
