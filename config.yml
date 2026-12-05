@@ -1,7 +1,12 @@
 libraries: # This is called out once within the config.yml file
   Movies:
     settings: &kometa_settings
-      asset_directory: /assets/Movies
+      # Collections only: Posterizarr saves collection posters here, next to the item art, and Kometa
+      # uploads them. Items inherit the global /assets root, where nothing matches, so Kometa can never
+      # upload item artwork (Posterizarr owns it, dapper-cluster#5919). (#18)
+      asset_directory:
+        collections:
+          - /assets/Movies
       prioritize_assets: true
       minimum_items: 5
     template_variables:
@@ -258,7 +263,10 @@ libraries: # This is called out once within the config.yml file
   TV Shows:
     settings:
       <<: *kometa_settings
-      asset_directory: /assets/TV Shows
+      # Collections only, same as Movies. (#18)
+      asset_directory:
+        collections:
+          - /assets/TV Shows
     template_variables:
       sep_style: gray # use the gray separators globally for this library
       collection_mode: hide # hide the collections
