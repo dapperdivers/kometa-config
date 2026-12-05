@@ -1,0 +1,85 @@
+# Awards season: one "this year's nominees" row per ceremony, so the house can watch
+# the field before the night. Each row exists only during its window and sits at the
+# top of the awards block on the home screen (hub_priority 11). The winners rows come
+# from Kometa's award defaults in config.yml. See CALENDAR.md.
+#
+# `event_year: latest` is the newest ceremony in Kometa's awards data. Until that
+# year's nominations are published, a row shows the previous year's field.
+
+templates:
+  nominees:
+    schedule: range(<<window>>)
+    delete_not_scheduled: true
+    run_definition: <<libraries>>
+    visible_library: false
+    visible_home: true
+    visible_shared: true
+    hub_priority: 11
+    collection_mode: hide
+    collection_order: release.desc
+    sync_mode: sync
+    summary: Everything nominated at this year's <<ceremony>>, winners included.
+    imdb_award:
+      event_id: <<event_id>>
+      event_year: latest
+
+collections:
+  "Golden Globes: This Year's Nominees":
+    template:
+      {
+        name: nominees,
+        ceremony: Golden Globes,
+        event_id: ev0000292,
+        window: 12/05-01/31,
+        libraries: [movie, show],
+      }
+
+  "Critics Choice: This Year's Nominees":
+    template:
+      {
+        name: nominees,
+        ceremony: Critics Choice Awards,
+        event_id: ev0000133,
+        window: 12/10-02/15,
+        libraries: [movie, show],
+      }
+
+  "SAG Awards: This Year's Nominees":
+    template:
+      {
+        name: nominees,
+        ceremony: Screen Actors Guild Awards,
+        event_id: ev0000598,
+        window: 01/08-03/05,
+        libraries: [movie, show],
+      }
+
+  "BAFTA: This Year's Nominees":
+    template:
+      {
+        name: nominees,
+        ceremony: BAFTA Film Awards,
+        event_id: ev0000123,
+        window: 01/15-02/28,
+        libraries: [movie],
+      }
+
+  "Oscars: This Year's Nominees":
+    template:
+      {
+        name: nominees,
+        ceremony: Academy Awards,
+        event_id: ev0000003,
+        window: 01/20-04/15,
+        libraries: [movie],
+      }
+
+  "Emmys: This Year's Nominees":
+    template:
+      {
+        name: nominees,
+        ceremony: Emmy Awards,
+        event_id: ev0000223,
+        window: 07/15-10/15,
+        libraries: [show],
+      }
