@@ -2,7 +2,7 @@
 # Formatting, linting & git hooks (invoked by lefthook — see .lefthook.toml)
 oxfmt = "0.56.0"
 gitleaks = "8.30.1"
-"aqua:evilmartians/lefthook" = "2.2.4"
+"aqua:evilmartians/lefthook" = "2.3.2"
 
 [hooks]
 # Wire up git hooks automatically after `mise install`
