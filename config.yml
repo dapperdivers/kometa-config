@@ -504,9 +504,11 @@ libraries: # This is called out once within the config.yml file
             critic:
               schedule: monthly(8)
               source: imdb
-            audience: # the poster badge reads this; weekly so new titles switch from Plex's RT score sooner
-              schedule: weekly(thursday)
-              source: tmdb
+            audience: # the poster badge reads this; mirror the Rotten Tomatoes audience score
+              schedule: daily
+              source:
+                - plex_tomatoesaudience # Plex's own copy of the RT audience score, no API key
+                - mdb_tomatoesaudience # via MDBList if Plex has none
           # No genre refresh: Plex's agent sets the base genres, and a refresh replaces them,
           # wiping the sub-genre tags custom/movie_subgenre adds with item_genre.
           content_rating:
