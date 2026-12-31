@@ -3,7 +3,7 @@
   // Own config so Renovate stops falling back to the org preset (dapperdivers/renovate-config),
   // which extends bjw-s presets that no longer exist. Same base as dapper-cluster.
   extends: [
-    "github>home-operations/renovate-presets#12.0.0",
+    "github>home-operations/renovate-presets#12.1.0",
     ":semanticCommits",
     ":timezone(America/New_York)",
   ],
